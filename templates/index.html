@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de cursos</title>
+</head>
+<body>
+    <h1>Listado de cursos</h1>
+    <div>
+        cantidad cursos: {{ total }}
+    </div>
+    <div>
+        <a href="{{ url_for('insertar_curso') }}">Insertar curso</a>
+    </div>
+    <div>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Curso</th>
+                    <th>Detalle</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for curso in datos %}
+                    <tr>
+                        <td>{{curso.id}}</td>
+                        <td>{{curso.nombre}}</td>
+                        <td align="center">
+                            <a href="curso//{{curso.id}}">Ver</a>
+                            <a href="editar-curso/{{curso.id}}">Editar</a>
+                            <a href="eliminar-curso/{{curso.id}}">Eliminar</a>
+                        </td>
+                    </tr>
+                {% endfor %}    
+            </tbody>
+        </table>
+    </div>  
+</body>
+</html>
